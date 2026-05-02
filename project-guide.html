@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Notes Project Guide</title>
+    <style>
+      :root {
+        --ink: #0f172a;
+        --muted: #64748b;
+        --paper: #fffbf3;
+        --soft: #f6f1e8;
+        --line: rgba(15, 23, 42, 0.12);
+        --blue: #2563eb;
+        --green: #0f766e;
+        --card: rgba(255, 255, 255, 0.78);
+        --shadow: 0 24px 80px rgba(15, 23, 42, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.16), transparent 24rem),
+          radial-gradient(circle at 92% 2%, rgba(15, 118, 110, 0.16), transparent 24rem),
+          linear-gradient(180deg, #fffbf3 0%, #f6f1e8 48%, #eef5fb 100%);
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .page {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 28px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 28px;
+        align-items: center;
+        min-height: 560px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.65);
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        margin: 18px 0 16px;
+        font-size: clamp(48px, 8vw, 92px);
+        line-height: 0.9;
+        letter-spacing: -0.075em;
+      }
+
+      .lead {
+        max-width: 660px;
+        color: #475569;
+        font-size: 20px;
+        line-height: 1.7;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        border-radius: 999px;
+        padding: 0 18px;
+        border: 1px solid var(--line);
+        background: white;
+        font-weight: 850;
+        text-decoration: none;
+      }
+
+      .button.primary {
+        border-color: transparent;
+        color: white;
+        background: linear-gradient(135deg, var(--blue), #1d4ed8);
+        box-shadow: 0 18px 40px rgba(37, 99, 235, 0.25);
+      }
+
+      .phone {
+        width: min(100%, 360px);
+        margin: 0 auto;
+        border-radius: 42px;
+        padding: 14px;
+        background: #0f172a;
+        box-shadow: var(--shadow);
+      }
+
+      .screen {
+        min-height: 620px;
+        overflow: hidden;
+        border-radius: 32px;
+        padding: 18px;
+        background:
+          radial-gradient(circle at 100% 0%, rgba(37, 99, 235, 0.22), transparent 12rem),
+          #fffbf3;
+      }
+
+      .topbar,
+      .note-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .circle {
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 999px;
+        background: white;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      }
+
+      .app-title small {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .app-title strong {
+        display: block;
+        font-size: 26px;
+        letter-spacing: -0.05em;
+      }
+
+      .phone-hero {
+        margin: 18px 0;
+        border-radius: 28px;
+        padding: 22px;
+        color: white;
+        background:
+          radial-gradient(circle at 90% 8%, rgba(96, 165, 250, 0.55), transparent 8rem),
+          linear-gradient(135deg, #0f172a, #1e3a8a 60%, #0f766e);
+      }
+
+      .phone-hero small {
+        color: rgba(255, 255, 255, 0.66);
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .phone-hero b {
+        display: block;
+        margin-top: 6px;
+        font-size: 44px;
+        letter-spacing: -0.06em;
+      }
+
+      .search {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 14px 16px;
+        background: white;
+        color: var(--muted);
+        font-weight: 800;
+      }
+
+      .chips {
+        display: flex;
+        gap: 8px;
+        margin: 14px 0;
+      }
+
+      .chip {
+        border-radius: 999px;
+        padding: 8px 12px;
+        background: white;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .chip.active {
+        color: white;
+        background: var(--blue);
+      }
+
+      .note-card {
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 18px;
+        background: linear-gradient(135deg, #fff7ed, #fdecc8);
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+      }
+
+      .badge {
+        display: inline-flex;
+        border-radius: 999px;
+        padding: 5px 8px;
+        background: rgba(255, 255, 255, 0.75);
+        font-size: 11px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .note-card h3 {
+        margin: 12px 0 8px;
+        font-size: 28px;
+        letter-spacing: -0.05em;
+      }
+
+      .note-card p {
+        color: #475569;
+        font-weight: 700;
+        line-height: 1.55;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .section {
+        margin: 38px 0;
+        padding: 28px;
+        border: 1px solid var(--line);
+        border-radius: 34px;
+        background: var(--card);
+        box-shadow: 0 20px 70px rgba(15, 23, 42, 0.08);
+        backdrop-filter: blur(16px);
+      }
+
+      .section h2 {
+        font-size: clamp(30px, 5vw, 52px);
+        line-height: 0.96;
+        letter-spacing: -0.06em;
+      }
+
+      .section-intro {
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.65;
+      }
+
+      .card {
+        min-height: 180px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 22px;
+        background: white;
+      }
+
+      .card .number {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        margin-bottom: 16px;
+        color: white;
+        background: var(--ink);
+        font-weight: 900;
+      }
+
+      .card h3 {
+        font-size: 21px;
+        letter-spacing: -0.03em;
+      }
+
+      .card p,
+      .card li {
+        color: #64748b;
+        line-height: 1.6;
+        font-weight: 650;
+      }
+
+      .flow {
+        display: grid;
+        gap: 12px;
+      }
+
+      .flow-row {
+        display: grid;
+        grid-template-columns: 42px 1fr;
+        gap: 14px;
+        align-items: start;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: white;
+      }
+
+      .flow-row span {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        color: white;
+        background: linear-gradient(135deg, var(--blue), var(--green));
+        font-weight: 900;
+      }
+
+      .code {
+        overflow-x: auto;
+        border-radius: 20px;
+        padding: 18px;
+        background: #0f172a;
+        color: #dbeafe;
+        font-family: "SFMono-Regular", Consolas, monospace;
+        line-height: 1.65;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .footer {
+        margin: 36px 0 10px;
+        color: var(--muted);
+        text-align: center;
+        font-weight: 700;
+      }
+
+      @media (max-width: 900px) {
+        .hero,
+        .grid,
+        .two-col {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          min-height: auto;
+          padding-top: 28px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .page {
+          padding: 16px;
+        }
+
+        .section {
+          padding: 20px;
+          border-radius: 26px;
+        }
+
+        .phone {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">My Notes Documentation</div>
+          <h1>Private notes, built for mobile.</h1>
+          <p class="lead">
+            This guide explains the full project: how notes are created, saved locally, filtered, reported, deployed to Netlify, and installed on Android as a standalone app.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#workflow">See workflow</a>
+            <a class="button" href="#deploy">Deployment steps</a>
+            <a class="button" href="./README.md">Open README</a>
+          </div>
+        </div>
+
+        <div class="phone" aria-label="My Notes app preview">
+          <div class="screen">
+            <div class="topbar">
+              <div class="circle">?</div>
+              <div class="app-title">
+                <small>Saved locally</small>
+                <strong>My Notes</strong>
+              </div>
+              <div class="circle">?</div>
+            </div>
+            <div class="phone-hero">
+              <small>All notes</small>
+              <b>3 notes</b>
+            </div>
+            <div class="search">Search your notes</div>
+            <div class="chips">
+              <div class="chip active">All</div>
+              <div class="chip">Pinned</div>
+              <div class="chip">Active</div>
+            </div>
+            <div class="note-card">
+              <span class="badge">High</span>
+              <h3>Project idea</h3>
+              <p>Save details, tags, priority, and colors. Everything stays on this device until deleted.</p>
+              <div class="note-footer">
+                <small>Updated May 1</small>
+                <small>? ?? ??</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="overview">
+        <h2>What this project does</h2>
+        <p class="section-intro">
+          My Notes is a single-user, local-first notes app. It behaves like a mobile app after installation, but it is built with React and deployed as a static website/PWA.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <div class="number">1</div>
+            <h3>Capture notes</h3>
+            <p>Create notes with title, details, tags, priority, and card style from a mobile bottom sheet.</p>
+          </article>
+          <article class="card">
+            <div class="number">2</div>
+            <h3>Organize notes</h3>
+            <p>Pin important notes, archive older notes, search instantly, and filter by tag or status.</p>
+          </article>
+          <article class="card">
+            <div class="number">3</div>
+            <h3>Use on Android</h3>
+            <p>Deploy to Netlify, open the HTTPS link in Chrome, then install it to the home screen.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="workflow">
+        <h2>How the app works</h2>
+        <div class="flow">
+          <div class="flow-row"><span>1</span><div><h3>App starts</h3><p>The splash screen appears for a few seconds and then the main notes screen opens.</p></div></div>
+          <div class="flow-row"><span>2</span><div><h3>Data loads</h3><p>The app reads saved notes from browser localStorage using the project storage key.</p></div></div>
+          <div class="flow-row"><span>3</span><div><h3>User adds a note</h3><p>The center plus button opens a bottom editor sheet. Saving creates a note object with timestamps.</p></div></div>
+          <div class="flow-row"><span>4</span><div><h3>State saves</h3><p>React state updates first. Then the notes array is serialized into localStorage.</p></div></div>
+          <div class="flow-row"><span>5</span><div><h3>User filters</h3><p>Search, status filter, tag filter, and month filter calculate the visible notes.</p></div></div>
+          <div class="flow-row"><span>6</span><div><h3>Report downloads</h3><p>The report feature creates a plain text report from the currently filtered notes.</p></div></div>
+        </div>
+      </section>
+
+      <section class="section" id="storage">
+        <h2>Local storage model</h2>
+        <p class="section-intro">
+          Notes are stored on the same device/browser. This is private and simple, but it does not sync between phones unless a future cloud feature is added.
+        </p>
+        <div class="two-col">
+          <div class="card">
+            <h3>Storage key</h3>
+            <p>The notes array is saved under:</p>
+            <div class="code">notevault.local.notes.v1</div>
+          </div>
+          <div class="card">
+            <h3>Theme key</h3>
+            <p>The selected theme is saved under:</p>
+            <div class="code">notevault.local.theme.v2</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="files">
+        <h2>File map</h2>
+        <div class="grid">
+          <article class="card"><h3>src/App.jsx</h3><p>Main app logic, note actions, filters, sidebar, editor sheet, reports, and splash screen.</p></article>
+          <article class="card"><h3>src/index.css</h3><p>Complete mobile-first UI styling, themes, cards, sidebar, bottom sheet, and responsive rules.</p></article>
+          <article class="card"><h3>src/main.jsx</h3><p>React entry point and production service worker registration.</p></article>
+          <article class="card"><h3>public/manifest.webmanifest</h3><p>Controls installed app name, icon, display mode, colors, and launch settings.</p></article>
+          <article class="card"><h3>public/service-worker.js</h3><p>Caches app shell files and supports standalone PWA behavior.</p></article>
+          <article class="card"><h3>index.html</h3><p>Browser and mobile metadata, app title, theme color, and manifest link.</p></article>
+        </div>
+      </section>
+
+      <section class="section" id="reports">
+        <h2>Reports</h2>
+        <p class="section-intro">
+          Reports are not backups. They are readable text summaries generated from notes currently visible after filters are applied.
+        </p>
+        <div class="code">my-notes-report-2026-05.txt
+
+Includes:
+- Generated date
+- Selected month
+- Active filter
+- Selected tag
+- Total notes
+- Note title, status, priority, tags, and body</div>
+      </section>
+
+      <section class="section" id="deploy">
+        <h2>Deploy and install</h2>
+        <div class="two-col">
+          <div class="card">
+            <h3>Build locally</h3>
+            <div class="code">npm install
+npm run lint
+npm run build</div>
+            <p>After build, upload the generated dist folder to Netlify.</p>
+          </div>
+          <div class="card">
+            <h3>Install on Android</h3>
+            <p>Open the Netlify HTTPS link in Chrome, tap the three-dot menu, then choose Add to Home screen or Install app.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="limits">
+        <h2>Limitations and next upgrades</h2>
+        <div class="grid">
+          <article class="card"><h3>Current limitation</h3><p>Notes are stored only on one device. Clearing app/browser data removes them.</p></article>
+          <article class="card"><h3>Good next upgrade</h3><p>Add encrypted backup export/import so data can move safely between phones.</p></article>
+          <article class="card"><h3>Future app version</h3><p>Wrap this project with Capacitor to generate a real Android APK later.</p></article>
+        </div>
+      </section>
+
+      <p class="footer">My Notes project guide. Built for clear handoff, testing, deployment, and future upgrades.</p>
+    </main>
+  </body>
+</html>
